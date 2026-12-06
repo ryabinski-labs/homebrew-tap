@@ -4,13 +4,15 @@ cask "micro-terminal" do
 
   url "https://github.com/ryabinski-labs/micro_terminal/releases/download/v#{version}/micro_terminal.dmg"
   name "micro_terminal"
-  desc "Memory-lean macOS terminal with compressed scrollback"
+  desc "Memory-lean terminal with compressed scrollback"
   homepage "https://github.com/ryabinski-labs/micro_terminal"
 
   livecheck do
     url :url
     strategy :github_latest
   end
+
+  depends_on macos: :sonoma
 
   app "micro_terminal.app"
 
