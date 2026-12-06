@@ -16,7 +16,11 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - name: Tap the repository
         run: brew tap ryabinski-labs/tap "$GITHUB_WORKSPACE"
+      - name: Trust the tap
+        run: brew trust --cask ryabinski-labs/tap/micro-terminal
       - name: Style
         run: brew style Casks/micro-terminal.rb
       - name: Audit
+        env:
+          HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: brew audit --cask --online ryabinski-labs/tap/micro-terminal
